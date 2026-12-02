@@ -44,7 +44,7 @@ pairing out in prose keeps asserting it. Read the resolved hex from the
 generated front matter above, never from memory.
 
 ### The brand four (in order: pink leads)
-- **Judgment Magenta** (#E90095): the brand lead, `--ui-brand-primary` →
+- **Judgment Magenta** (#CF0396): the brand lead, `--ui-brand-primary` →
   `--wholeness-500`. Holds verdict and the moat: adversarial review, refusal
   accents, the sealed record. The color that appears when the system pushes
   back: and the one that carries the brand.

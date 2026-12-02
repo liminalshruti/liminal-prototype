@@ -83,7 +83,7 @@
        already rebound to cerulean. If you change a register→hue binding in
        design-tokens.css, change it HERE TOO or the cuts will not move. */
     --diligence:    var(--clarity,     #8E66FB);
-    --judgment:     var(--wholeness,   #E90095);
+    --judgment:     var(--wholeness,   #CF0396);
     --outreach:     var(--connection,  #31E682);
     /* BRAND 4 · 2026-07-29 · was var(--agency, #FEF059), see CAUTION above. */
     --synthesis:    var(--cerulean,    #197EEB);

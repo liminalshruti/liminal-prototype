@@ -73,6 +73,27 @@
  *           : 2026-07-29 (§2/§3 INVARIANT · "every non-neutral color derives from one of these
  *             12 hues" was aspirational from 2026-04-28 to now, because §18's ten literals broke
  *             it. As of this edit it actually holds. Verification procedure added below.)
+ *           : 2026-12-02 (§2 WHOLENESS · Liminal Pink #E90095 → #CF0396. Founder rulings:
+ *             2026-12-01 "lead is the pink" (Liminal Pink = #CF0396, replaces #E90095) and
+ *             2026-12-02 "One pink everywhere" (the wheel colour Wholeness takes the same value;
+ *             scale rebuilt; #E90095 kept here as history, not as a live token).
+ *             Ratified figures: oklch(57.02% 0.2411 345.22) · display-p3 0.7444 0.1585 0.5748.
+ *             Measured from the sRGB hex: HSL 317 · 97 · 41 (was 322 · 100 · 46).
+ *             Previous scale, for the record: -500 #E90095 · -600 #BF0078 · -700 #94005C ·
+ *             -800 #6E0044 · -900 #45002A · -dry #B66E8A · alpha stops on rgb 233,0,149.
+ *             Method (no generator exists; the scales are hand-set): alpha stops 50-400, the
+ *             three glows, -due and --dash-pink keep their alphas and take the new RGB
+ *             207,3,150. Darks 600-900 hold the new -500's HSL hue and saturation and step
+ *             lightness by the previous Wholeness scale's own ratios to its -500
+ *             (0.820 / 0.635 / 0.472 / 0.296), which lands OKLCH lightness at
+ *             0.86 / 0.72 / 0.58 / 0.42 of -500, inside the band the other eleven hues sit in.
+ *             -dry keeps the previous -dry's saturation and lightness (33 · 57) and its 15°
+ *             hue offset from -500. The wheel-position label stays 330°.
+ *             Contrast of -500 as text moves: 4.50 → 3.77 on --frame-bg #0E0E11,
+ *             4.62 → 3.87 on --bg #0A0A0B, 3.81 → 4.54 on --cream-100 #F3F1EF. See the note
+ *             at --ui-action-primary. --reveal-magenta follows by construction (its hue is
+ *             read from --wholeness-500). Digital colour only: print reproduction of the
+ *             pink is not approved.)
  * Reference : liminal-creative/color-lab/src/lib/palettes/liminal-12-wheel.ts
  *
  * CONSUMER CONTRACT (locked 2026-05-13)
@@ -219,7 +240,7 @@
      HSL hues of the -500 hexes are uneven by design:
        Stability 346 · Coral 12 · Vitality 25 · Amber-orn 42 · Agency 55
        Lime 100 · Connection 147 · Expression 178 · Cerulean 211
-       Clarity 256 · Orchid 288 · Wholeness 322
+       Clarity 256 · Orchid 288 · Wholeness 317
      Use these numbers when computing hue distance for a retune.
 
      EVERY non-neutral color in the desktop app + brand system
@@ -248,7 +269,7 @@
        translucent hues — wash variants richer; mid-stops softer
 
      BRAND 4 (founder ruling 2026-07-29 · NOT locked):
-       1 primary = --wholeness  (Liminal Pink       · #e90095)
+       1 primary = --wholeness  (Liminal Pink       · #cf0396 · was #e90095 until 2026-12-02)
        2 second  = --clarity    (Ultramarine Violet · #8e66fb)
        3 third   = --cerulean   (Cerulean Blue      · #197eeb)
        4 fourth  = --connection (Connection Green   · #31e682)
@@ -427,17 +448,17 @@
   --clarity-mid:    var(--clarity-300);
   --clarity-strong: var(--clarity-glow-strong);
 
-  /* ─── factor 7 · Wholeness · 330° (HSL 322) · crown · LUMINOUS · BRAND 4 PRIMARY · Liminal Pink ─── */
-  --wholeness-50:  rgba(233,0,149,0.05);
-  --wholeness-100: rgba(233,0,149,0.09);
-  --wholeness-200: rgba(233,0,149,0.16);
-  --wholeness-300: rgba(233,0,149,0.28);
-  --wholeness-400: rgba(233,0,149,0.42);
-  --wholeness-500: #E90095;
-  --wholeness-600: #BF0078;
-  --wholeness-700: #94005C;
-  --wholeness-800: #6E0044;
-  --wholeness-900: #45002A;
+  /* ─── factor 7 · Wholeness · 330° (HSL 317) · crown · LUMINOUS · BRAND 4 PRIMARY · Liminal Pink ─── */
+  --wholeness-50:  rgba(207,3,150,0.05);
+  --wholeness-100: rgba(207,3,150,0.09);
+  --wholeness-200: rgba(207,3,150,0.16);
+  --wholeness-300: rgba(207,3,150,0.28);
+  --wholeness-400: rgba(207,3,150,0.42);
+  --wholeness-500: #CF0396;
+  --wholeness-600: #AA027B;
+  --wholeness-700: #83025F;
+  --wholeness-800: #620147;
+  --wholeness-900: #3D012C;
   --wholeness:        var(--wholeness-500);
   --wholeness-faint:  var(--wholeness-50);
   --wholeness-bg:     var(--wholeness-100);
@@ -450,14 +471,14 @@
      --accent-mid keeps its exact prior weight and only its hue changes. */
   --wholeness-mid:    var(--wholeness-300);
   --wholeness-edge:   var(--wholeness-400);
-  --wholeness-glow:        rgba(233,0,149,0.20);
-  --wholeness-glow-soft:   rgba(233,0,149,0.10);
-  --wholeness-glow-strong: rgba(233,0,149,0.40);
+  --wholeness-glow:        rgba(207,3,150,0.20);
+  --wholeness-glow-soft:   rgba(207,3,150,0.10);
+  --wholeness-glow-strong: rgba(207,3,150,0.40);
   --wholeness-wash:   var(--wholeness-100);   /* pigment · resting ink */
   --wholeness-stain:  var(--wholeness-800);   /* pigment · soaked-in */
-  --wholeness-dry:    #B66E8A;   /* pigment · aged / faded — desaturated literal (saturation-axis exception, see DESIGN_SYSTEM.md) */
+  --wholeness-dry:    #B66E90;   /* pigment · aged / faded — desaturated literal (saturation-axis exception, see DESIGN_SYSTEM.md) */
   --wholeness-strong: var(--wholeness-glow-strong);
-  --wholeness-due:    rgba(233,0,149,0.16);
+  --wholeness-due:    rgba(207,3,150,0.16);
 
   /* ─── ornament · Coral · 30° (HSL 12) · OPAQUE · Vermillion · poster ink ─── */
   --coral-50:  rgba(250,85,43,0.04);
@@ -950,10 +971,14 @@
      primary. Was the Clarity ramp.
      Contrast, measured in situ on cut 04 rather than assumed — buttons.css paints
      this with color:, not as a fill, so it is TEXT: against the frame ground
-     #0E0E11, pink #E90095 gives 4.496:1 where Clarity violet gave 4.996:1. That
-     puts it 0.004 under WCAG AA's 4.5:1 for normal-size text. Darkening is worse
-     (-600 is 3.20:1) and there is no lighter OPAQUE pink in the ramp: -50..-400 are
+     #0E0E11, pink #E90095 gave 4.496:1 where Clarity violet gave 4.996:1. That
+     put it 0.004 under WCAG AA's 4.5:1 for normal-size text. Darkening is worse
+     (-600 was 3.20:1) and there is no lighter OPAQUE pink in the ramp: -50..-400 are
      alpha and -600+ darken, so -500 is the lightest solid stop.
+     RE-MEASURED 2026-12-02 for Liminal Pink #CF0396 (founder rulings 2026-12-01 and
+     2026-12-02): 3.77:1 on #0E0E11 (-600 #AA027B is 2.76:1). The pink is further
+     under 4.5:1 than before and still clears the 3.0:1 large-scale bar below, so
+     the resolution by size stands and now carries more of the load.
      RESOLVED by size, not by tinting the pink (founder call): .btn-primary is now
      19px/700, which WCAG classes as large-scale text, dropping the threshold to
      3.0:1 — pink clears it with room. The colour token is therefore correct as-is;
@@ -1195,11 +1220,11 @@
   /* dash alphas sit between stop rungs but their RGB is Clarity and
      Wholeness respectively, so they satisfy the §2 invariant as-is. */
   --dash-strong:    rgba(142,102,251,0.32);   /* dashed border, subtle · Clarity */
-  --dash-pink:      rgba(233,0,149,0.30);     /* dashed border, judgment · Wholeness */
+  --dash-pink:      rgba(207,3,150,0.30);     /* dashed border, judgment · Wholeness */
 
   /* ─── 13 · legacy aliases · brand primary is Wholeness ──── */
   /* BRAND 4 · 2026-07-29 · pink leads (was Clarity-led under Brand 3).
-     --accent → Wholeness (BRAND PRIMARY · Liminal Pink #e90095)
+     --accent → Wholeness (BRAND PRIMARY · Liminal Pink #cf0396)
      --pink   → Wholeness too; same hue, kept for the liminal-space-v0 spelling.
      Clarity is BRAND SECOND — use --clarity directly.
      Vitality is RETIRED from the brand; --vitality remains a wheel hue only. */
