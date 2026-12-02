@@ -111,6 +111,10 @@
      >=18.66px with weight >=700, WCAG classes text as large-scale and the threshold
      drops to 3.0:1, which pink clears with room. --fs-lg is 19px, just over that
      line, so the scale already had the step and no new token is needed.
+     RE-MEASURED 2026-12-02: Liminal Pink is now #CF0396 (founder rulings
+     2026-12-01 and 2026-12-02; the figures above are for the previous #E90095).
+     The new pink computes to 3.77:1 on #0E0E11: further under 4.5:1, still over
+     the 3.0:1 large-scale bar, so this size rule now carries more of the load.
      Longhands, not the `font:` shorthand: .btn sets font via shorthand above, and
      re-declaring it here would reset family/line-height and has bitten this repo
      before (shorthand + var() can serialize empty in the CSSOM).

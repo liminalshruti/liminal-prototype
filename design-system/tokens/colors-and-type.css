@@ -122,7 +122,7 @@
      Vitality #FF9549 and Agency #FEF059 keep their wheel ramps — reach them via
      --vitality / --agency, never as brand.
      Canon: founder-brain/decisions/2026-07-29-brand-4-pink-led.md */
-  --brand-primary:   var(--wholeness);  /* Liminal Pink       #E90095 · --judgment  */
+  --brand-primary:   var(--wholeness);  /* Liminal Pink       #CF0396 · --judgment  */
   --brand-secondary: var(--clarity);    /* Ultramarine Violet #8E66FB · --diligence */
   --brand-third:     var(--cerulean);   /* Ultramarine Light  #197EEB · --synthesis */
   --brand-fourth:    var(--connection); /* green              #31E682 · --outreach  */
@@ -249,7 +249,10 @@
   font-style: italic;
 }
 
-/* Diamond glyph · used as wordmark prefix, slate marker, vault-pill */
+/* Diamond glyph · RETIRED 2026-12-02 (founder ruling: the diamond is retired as
+   the logo and as an interface glyph; the replacement is the logo mark or a
+   variant of it, in progress). The class is kept only until its call sites are
+   migrated. Do not add new uses. Was: wordmark prefix, slate marker, vault-pill */
 .l-diamond::before {
   content: "◇";
   display: inline-block;
